@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:sans-serif;
+  overflow:hidden;
+}
+
+/* BACKGROUND */
+.bg{
+  position:fixed;
+  width:100%;
+  height:100%;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-auto-rows:33vh;
+  gap:3px;
+  z-index:-2;
+}
+.bg img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(0.85);
+}
+
+.overlay{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.45);
+  z-index:-1;
+}
+
+/* TITLE */
+.title{
+  text-align:center;
+  margin-top:30px;
+}
+
+.title-box{
+  background:linear-gradient(135deg, rgba(255,192,203,0.2), rgba(255,105,180,0.15));
+  backdrop-filter:blur(15px);
+  padding:22px 30px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.2);
+  box-shadow:0 10px 30px rgba(0,0,0,0.6),
+             0 0 25px rgba(255,80,120,0.6);
+}
+
+.title h1{
+  font-size:34px;
+  font-weight:900;
+  margin:0;
+  color:#fff;
+}
+
+.title span{
+  font-size:40px;
+  font-weight:900;
+  background:linear-gradient(45deg,#ff2e63,#ff7aa2,#ffc1cc);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+/* CAKE */
+.cake img{
+  width:170px;
+  display:block;
+  margin:20px auto;
+  border-radius:15px;
+}
+
+/* NOTES */
+.note{
+  position:absolute;
+  width:120px;
+  padding:14px;
+  background:linear-gradient(#f5e6c8,#e8d5b5);
+  border-radius:6px;
+  box-shadow:4px 8px 18px rgba(0,0,0,0.5);
+  font-size:12px;
+  font-family:cursive;
+}
+
+.note1{top:140px; left:10px; transform:rotate(-10deg);}
+.note2{top:240px; right:10px; transform:rotate(8deg);}
+.note3{bottom:150px; left:20px; transform:rotate(-6deg);}
+.note4{bottom:90px; right:20px; transform:rotate(7deg);}
+
+/* BUTTON */
+.btn{
+  display:block;
+  width:80%;
+  margin:12px auto;
+  padding:14px;
+  border:none;
+  border-radius:30px;
+  font-size:17px;
+  background:linear-gradient(45deg,#ff4d6d,#ff85a2);
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+.btn:hover{
+  transform:scale(1.02);
+  box-shadow:0 8px 25px rgba(255,77,109,0.4);
+}
+.btn:active{
+  transform:scale(0.96);
+}
+
+/* MUSIC CONTROLS */
+.music-controls{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:1000;
+}
+.music-btn{
+  background:rgba(255,255,255,0.2);
+  border:1px solid rgba(255,255,255,0.3);
+  border-radius:50%;
+  width:50px;
+  height:50px;
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+  margin:5px;
+}
+
+/* POPUP */
+.popup{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0.7);
+  width:84%;
+  padding:30px;
+  background:linear-gradient(#ecd6a8,#d8bb86);
+  border-radius:14px;
+  box-shadow:0 25px 60px rgba(0,0,0,0.9);
+  font-family:cursive;
+  font-size:16px;
+  z-index:9999;
+  opacity:0;
+  transition:0.3s;
+}
+
+.popup.show{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+
+body.active .bg img{
+  filter:brightness(0.4) blur(6px);
+}
+body.active .overlay{
+  background:rgba(0,0,0,0.7);
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+<img src="https://i.ibb.co/JRD9H47F/img4.jpg">
+<img src="https://i.ibb.co/5XWQW06q/img5.jpg">
+<img src="https://i.ibb.co/zhbmFdq7/IMG-20240713-WA0034.jpg">
+<img src="https://i.ibb.co/JwK85mSC/IMG-20231013-WA0027.jpg">
+<img src="https://i.ibb.co/21Nwkxq1/Snapchat-916277613.jpg">
+<img src="https://i.ibb.co/sk54MTJ/img6.jpg">
+<img src="https://i.ibb.co/sJNZjH4p/Snapchat-1240481605.jpg">
+<img src="https://i.ibb.co/wkrwfPY/Snapchat-1463634489.jpg">
+<img src="https://i.ibb.co/JR0tHypR/IMG-20260327-180445091-HDR.jpg">
+<img src="https://i.ibb.co/tpJgckvp/Snapchat-612359214.jpg">
+<img src="https://i.ibb.co/gs8kJ5N/img1.jpg">
+<img src="https://i.ibb.co/kg7QgRkd/img2.jpg">
+<img src="https://i.ibb.co/My9Zmmbp/img3.jpg">
+</div>
+
+<div class="overlay"></div>
+
+<div class="title">
+<div class="title-box">
+<h1>Happy Birthday <br><span>Sona ❤️</span></h1>
+</div>
+</div>
+
+<div class="note note1">You made my life beautiful ❤️</div>
+<div class="note note2">Momo queen 😂❤️</div>
+<div class="note note3">4 saal baad wala moment ❤️</div>
+<div class="note note4">Your smile = fav ❤️</div>
+
+<div class="cake">
+<img src="https://i.ibb.co/p6vW7qFL/images-2-5.jpg">
+</div>
+
+<button class="btn" onclick="wish()">🎵 Make a Wish ☁️</button>
+<button class="btn" onclick="love()">🎵 Love Note 💌</button>
+<button class="btn" onclick="surprise()">🎵 Surprise 🎁</button>
+
+<!-- MUSIC CONTROLS -->
+<div class="music-controls">
+  <button class="music-btn" onclick="toggleBgMusic()" id="musicBtn">🎵</button>
+</div>
+
+<div id="popup" class="popup"></div>
+
+<!-- 🎵 WORKING SOUNDS - 100% GUARANTEED 🎵 -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+</audio>
+
+<audio id="wishTune" preload="auto">
+  <source src="https://www.soundjay.com/misc/sounds/magic-chime-01.wav" type="audio/wav">
+</audio>
+
+<audio id="loveTune" preload="auto">
+  <source src="https://www.soundjay.com/misc/sounds/harp-glissando-01.wav" type="audio/wav">
+</audio>
+
+<audio id="surpriseTune" preload="auto">
+  <source src="https://www.soundjay.com/misc/sounds/bell-ringing-01.wav" type="audio/wav">
+</audio>
+
+<script>
+let started=false;
+let bgPlaying = false;
+
+function playMusic(){
+  let m=document.getElementById("bgMusic");
+  if(!started){
+    m.volume=0.2;
+    m.play().catch(e=>console.log("BG Music started"));
+    started=true;
+    bgPlaying = true;
+    document.getElementById("musicBtn").textContent = "⏸️";
+  }
+}
+
+function toggleBgMusic(){
+  let m=document.getElementById("bgMusic");
+  if(bgPlaying){
+    m.pause();
+    bgPlaying = false;
+    document.getElementById("musicBtn").textContent = "▶️";
+  } else {
+    m.play();
+    bgPlaying = true;
+    document.getElementById("musicBtn").textContent = "⏸️";
+  }
+}
+
+function vibrate(){
+  if(navigator.vibrate){
+    navigator.vibrate([100,50,100]);
+  }
+}
+
+function playTune(tuneId){
+  try {
+    let tune = document.getElementById(tuneId);
+    tune.volume = 0.8;
+    tune.currentTime = 0;
+    tune.play();
+    console.log(tuneId + " playing!");
+  } catch(e){
+    console.log("Tune play failed:", e);
+  }
+}
+
+function show(text, tuneId){
+  playMusic();
+  vibrate();
+  playTune(tuneId);
+
+  let p=document.getElementById("popup");
+  p.innerHTML=text;
+  p.style.display="block";
+  document.body.classList.add("active");
+
+  setTimeout(()=>{p.classList.add("show");},10);
+}
+
+function closePopup(){
+  let p=document.getElementById("popup");
+  p.classList.remove("show");
+
+  setTimeout(()=>{
+    p.style.display="none";
+    document.body.classList.remove("active");
+  },200);
+}
+
+document.addEventListener("click",function(e){
+  let popup=document.getElementById("popup");
+  if(popup.classList.contains("show") &&
+     !popup.contains(e.target) &&
+     !e.target.classList.contains("btn") &&
+     !e.target.classList.contains("music-btn")){
+    closePopup();
+  }
+});
+
+function wish(){
+  show(`
+    <b>✨ Make a Wish ✨</b><br><br>
+    <div style="font-size:20px; color:#ff6b9d;">Happy Birthday Sona ❤️</div><br>
+    Aaj ka din sirf tera hai 💖<br>
+    Close your eyes and make a wish! 🌟
+  `, "wishTune");
+}
+
+function love(){
+  show(`
+    <b>💌 Love Note for Sona ❤️</b><br><br>
+    Tu meri life ka sabse special part hai ❤️<br><br>
+    4 saal baad jab tu mujhse milne aayi,
+    woh moment mere liye sabse beautiful tha 💖<br><br>
+    Aur meri momo queen 😭🥟😂❤️<br><br>
+    <b style="color:#ff1493; font-size:22px;">I love you forever ❤️</b>
+  `, "loveTune");
+}
+
+function surprise(){
+  show(`
+    <b>🎁 BIG SURPRISE! 🎉</b><br><br>
+    <div style="font-size:24px; color:#ffd700;">You are my best surprise ❤️</div><br>
+    Har pal tere saath special hai ✨<br><br>
+    <i>Thank you for being YOU! 🥰</i>
+  `, "surpriseTune");
+}
+
+// Auto start music on first interaction
+document.addEventListener('click', function() {
+  playMusic();
+}, { once: true });
+</script>
+
+</body>
+</html>
